@@ -1447,6 +1447,45 @@ body {
 }
 
 @media (max-width: 600px) {
+  /* Таблиця: картки замість горизонтального свайпу */
+  .table-wrap { overflow-x: visible; border: none; border-radius: 0; }
+  .course-table { min-width: 0; background: none; }
+  .course-table,
+  .course-table tbody,
+  .course-table tr,
+  .course-table th,
+  .course-table td { display: block; width: 100%; }
+  .course-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .course-table tbody tr {
+    margin-bottom: var(--space-sm);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-ink-10);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  .course-table tbody tr:nth-child(even) { background-color: var(--color-white); }
+  .course-table tbody th {
+    background-color: var(--color-ink);
+    color: var(--color-white);
+  }
+  .course-table td {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    text-align: right;
+  }
+  .course-table td::before {
+    content: attr(data-label);
+    color: var(--color-ink-56);
+    text-align: left;
+  }
+
   :root {
     --font-size-h1: 30px;
     --font-size-h2: 26px;
